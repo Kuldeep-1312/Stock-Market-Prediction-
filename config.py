@@ -1,0 +1,1 @@
+NEWS_API_KEY = "cc037e236c1243b8b3069fe0e9d2f3eb"

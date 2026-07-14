@@ -1,0 +1,246 @@
+Datetime,Price,Sentiment,Signal
+"Ticker
+   2025-10-09 13:30:00+00:00
+Name: 0, dtype: datetime64[ns, UTC]","Ticker
+MSFT    522.359985
+Name: 0, dtype: object",0.0,Hold
+"Ticker
+   2025-10-09 14:30:00+00:00
+Name: 1, dtype: datetime64[ns, UTC]","Ticker
+MSFT    519.765015
+Name: 1, dtype: object",0.0,Hold
+"Ticker
+   2025-10-09 15:30:00+00:00
+Name: 2, dtype: datetime64[ns, UTC]","Ticker
+MSFT    519.515015
+Name: 2, dtype: object",0.0,Hold
+"Ticker
+   2025-10-09 16:30:00+00:00
+Name: 3, dtype: datetime64[ns, UTC]","Ticker
+MSFT    518.929993
+Name: 3, dtype: object",0.0,Hold
+"Ticker
+   2025-10-09 17:30:00+00:00
+Name: 4, dtype: datetime64[ns, UTC]","Ticker
+MSFT    519.565002
+Name: 4, dtype: object",0.0,Hold
+"Ticker
+   2025-10-09 18:30:00+00:00
+Name: 5, dtype: datetime64[ns, UTC]","Ticker
+MSFT    521.52002
+Name: 5, dtype: object",0.136,Hold
+"Ticker
+   2025-10-09 19:30:00+00:00
+Name: 6, dtype: datetime64[ns, UTC]","Ticker
+MSFT    522.23999
+Name: 6, dtype: object",0.0,Hold
+"Ticker
+   2025-10-10 13:30:00+00:00
+Name: 7, dtype: datetime64[ns, UTC]","Ticker
+MSFT    521.340027
+Name: 7, dtype: object",0.0,Hold
+"Ticker
+   2025-10-10 14:30:00+00:00
+Name: 8, dtype: datetime64[ns, UTC]","Ticker
+MSFT    516.554993
+Name: 8, dtype: object",0.0,Hold
+"Ticker
+   2025-10-10 15:30:00+00:00
+Name: 9, dtype: datetime64[ns, UTC]","Ticker
+MSFT    515.690002
+Name: 9, dtype: object",0.0,Hold
+"Ticker
+   2025-10-10 16:30:00+00:00
+Name: 10, dtype: datetime64[ns, UTC]","Ticker
+MSFT    514.515015
+Name: 10, dtype: object",0.0,Hold
+"Ticker
+   2025-10-10 17:30:00+00:00
+Name: 11, dtype: datetime64[ns, UTC]","Ticker
+MSFT    515.070007
+Name: 11, dtype: object",0.0,Hold
+"Ticker
+   2025-10-10 18:30:00+00:00
+Name: 12, dtype: datetime64[ns, UTC]","Ticker
+MSFT    513.059998
+Name: 12, dtype: object",0.0,Hold
+"Ticker
+   2025-10-10 19:30:00+00:00
+Name: 13, dtype: datetime64[ns, UTC]","Ticker
+MSFT    511.359985
+Name: 13, dtype: object",0.0,Hold
+"Ticker
+   2025-10-13 13:30:00+00:00
+Name: 14, dtype: datetime64[ns, UTC]","Ticker
+MSFT    515.070007
+Name: 14, dtype: object",0.0,Hold
+"Ticker
+   2025-10-13 14:30:00+00:00
+Name: 15, dtype: datetime64[ns, UTC]","Ticker
+MSFT    512.840027
+Name: 15, dtype: object",0.0,Hold
+"Ticker
+   2025-10-13 15:30:00+00:00
+Name: 16, dtype: datetime64[ns, UTC]","Ticker
+MSFT    513.7901
+Name: 16, dtype: object",0.0,Hold
+"Ticker
+   2025-10-13 16:30:00+00:00
+Name: 17, dtype: datetime64[ns, UTC]","Ticker
+MSFT    513.210022
+Name: 17, dtype: object",0.0,Hold
+"Ticker
+   2025-10-13 17:30:00+00:00
+Name: 18, dtype: datetime64[ns, UTC]","Ticker
+MSFT    514.150024
+Name: 18, dtype: object",0.0,Hold
+"Ticker
+   2025-10-13 18:30:00+00:00
+Name: 19, dtype: datetime64[ns, UTC]","Ticker
+MSFT    514.030029
+Name: 19, dtype: object",0.0,Hold
+"Ticker
+   2025-10-13 19:30:00+00:00
+Name: 20, dtype: datetime64[ns, UTC]","Ticker
+MSFT    513.969971
+Name: 20, dtype: object",0.0,Hold
+"Ticker
+   2025-10-14 13:30:00+00:00
+Name: 21, dtype: datetime64[ns, UTC]","Ticker
+MSFT    510.690002
+Name: 21, dtype: object",0.0,Hold
+"Ticker
+   2025-10-14 14:30:00+00:00
+Name: 22, dtype: datetime64[ns, UTC]","Ticker
+MSFT    510.678406
+Name: 22, dtype: object",0.0,Hold
+"Ticker
+   2025-10-14 15:30:00+00:00
+Name: 23, dtype: datetime64[ns, UTC]","Ticker
+MSFT    512.602478
+Name: 23, dtype: object",0.0,Hold
+"Ticker
+   2025-10-14 16:30:00+00:00
+Name: 24, dtype: datetime64[ns, UTC]","Ticker
+MSFT    514.030029
+Name: 24, dtype: object",0.0,Hold
+"Ticker
+   2025-10-14 17:30:00+00:00
+Name: 25, dtype: datetime64[ns, UTC]","Ticker
+MSFT    514.559998
+Name: 25, dtype: object",0.0,Hold
+"Ticker
+   2025-10-14 18:30:00+00:00
+Name: 26, dtype: datetime64[ns, UTC]","Ticker
+MSFT    513.52002
+Name: 26, dtype: object",0.0,Hold
+"Ticker
+   2025-10-14 19:30:00+00:00
+Name: 27, dtype: datetime64[ns, UTC]","Ticker
+MSFT    513.710022
+Name: 27, dtype: object",0.0,Hold
+"Ticker
+   2025-10-15 13:30:00+00:00
+Name: 28, dtype: datetime64[ns, UTC]","Ticker
+MSFT    515.900024
+Name: 28, dtype: object",0.0,Hold
+"Ticker
+   2025-10-15 14:30:00+00:00
+Name: 29, dtype: datetime64[ns, UTC]","Ticker
+MSFT    515.88501
+Name: 29, dtype: object",0.0,Hold
+"Ticker
+   2025-10-15 15:30:00+00:00
+Name: 30, dtype: datetime64[ns, UTC]","Ticker
+MSFT    514.171387
+Name: 30, dtype: object",0.0,Hold
+"Ticker
+   2025-10-15 16:30:00+00:00
+Name: 31, dtype: datetime64[ns, UTC]","Ticker
+MSFT    511.050293
+Name: 31, dtype: object",0.0,Hold
+"Ticker
+   2025-10-15 17:30:00+00:00
+Name: 32, dtype: datetime64[ns, UTC]","Ticker
+MSFT    513.169983
+Name: 32, dtype: object",0.0,Hold
+"Ticker
+   2025-10-15 18:30:00+00:00
+Name: 33, dtype: datetime64[ns, UTC]","Ticker
+MSFT    514.26001
+Name: 33, dtype: object",0.0,Hold
+"Ticker
+   2025-10-15 19:30:00+00:00
+Name: 34, dtype: datetime64[ns, UTC]","Ticker
+MSFT    513.73999
+Name: 34, dtype: object",0.0,Hold
+"Ticker
+   2025-10-16 13:30:00+00:00
+Name: 35, dtype: datetime64[ns, UTC]","Ticker
+MSFT    514.880005
+Name: 35, dtype: object",0.0,Hold
+"Ticker
+   2025-10-16 14:30:00+00:00
+Name: 36, dtype: datetime64[ns, UTC]","Ticker
+MSFT    514.28009
+Name: 36, dtype: object",0.0,Hold
+"Ticker
+   2025-10-16 15:30:00+00:00
+Name: 37, dtype: datetime64[ns, UTC]","Ticker
+MSFT    512.244995
+Name: 37, dtype: object",0.0,Hold
+"Ticker
+   2025-10-16 16:30:00+00:00
+Name: 38, dtype: datetime64[ns, UTC]","Ticker
+MSFT    511.644989
+Name: 38, dtype: object",0.0,Hold
+"Ticker
+   2025-10-16 17:30:00+00:00
+Name: 39, dtype: datetime64[ns, UTC]","Ticker
+MSFT    508.799988
+Name: 39, dtype: object",0.0,Hold
+"Ticker
+   2025-10-16 18:30:00+00:00
+Name: 40, dtype: datetime64[ns, UTC]","Ticker
+MSFT    509.48999
+Name: 40, dtype: object",0.0,Hold
+"Ticker
+   2025-10-16 19:30:00+00:00
+Name: 41, dtype: datetime64[ns, UTC]","Ticker
+MSFT    511.549988
+Name: 41, dtype: object",0.0,Hold
+"Ticker
+   2025-10-17 13:30:00+00:00
+Name: 42, dtype: datetime64[ns, UTC]","Ticker
+MSFT    511.25
+Name: 42, dtype: object",0.0,Hold
+"Ticker
+   2025-10-17 14:30:00+00:00
+Name: 43, dtype: datetime64[ns, UTC]","Ticker
+MSFT    509.755005
+Name: 43, dtype: object",0.0,Hold
+"Ticker
+   2025-10-17 15:30:00+00:00
+Name: 44, dtype: datetime64[ns, UTC]","Ticker
+MSFT    513.530029
+Name: 44, dtype: object",0.0,Hold
+"Ticker
+   2025-10-17 16:30:00+00:00
+Name: 45, dtype: datetime64[ns, UTC]","Ticker
+MSFT    511.779999
+Name: 45, dtype: object",0.0,Hold
+"Ticker
+   2025-10-17 17:30:00+00:00
+Name: 46, dtype: datetime64[ns, UTC]","Ticker
+MSFT    514.97998
+Name: 46, dtype: object",0.0,Hold
+"Ticker
+   2025-10-17 18:30:00+00:00
+Name: 47, dtype: datetime64[ns, UTC]","Ticker
+MSFT    515.210022
+Name: 47, dtype: object",0.0,Hold
+"Ticker
+   2025-10-17 19:30:00+00:00
+Name: 48, dtype: datetime64[ns, UTC]","Ticker
+MSFT    513.51001
+Name: 48, dtype: object",0.0,Hold

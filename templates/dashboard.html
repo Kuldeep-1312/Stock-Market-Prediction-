@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stock Market Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+background:#9ca3af; /* ✅ medium gray */
+min-height:100vh;
+}
+
+/* HEADER */
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:#374151; /* dark gray */
+color:white;
+}
+
+.logout-btn{
+background:#e5e7eb;
+color:#111;
+padding:6px 12px;
+border-radius:8px;
+text-decoration:none;
+}
+
+.page-title{
+text-align:center;
+margin:30px 0;
+color:#111;
+}
+
+/* SEARCH */
+
+.search-card{
+width:70%;
+margin:auto;
+background:#e5e7eb;
+padding:20px;
+border-radius:12px;
+box-shadow:0 6px 18px rgba(0,0,0,0.2);
+position:relative;
+}
+
+.search-card form{
+display:flex;
+gap:10px;
+}
+
+.search-card input{
+flex:1;
+padding:12px;
+border-radius:8px;
+border:1px solid #9ca3af;
+background:#f3f4f6;
+}
+
+.search-card button{
+padding:12px 25px;
+background:#4b5563;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* SUGGESTIONS */
+
+#suggestions{
+position:absolute;
+top:70px;
+left:20px;
+right:20px;
+background:#f3f4f6;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+max-height:250px;
+overflow-y:auto;
+z-index:999;
+}
+
+.suggestion-item{
+padding:10px;
+border-bottom:1px solid #d1d5db;
+cursor:pointer;
+}
+
+.suggestion-item:hover{
+background:#d1d5db;
+}
+
+/* MARKET */
+
+.market-grid{
+width:90%;
+margin:30px auto;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.card{
+background:#e5e7eb;
+padding:20px;
+border-radius:14px;
+box-shadow:0 6px 18px rgba(0,0,0,0.2);
+}
+
+.stock-btn{
+margin:5px;
+padding:8px 12px;
+border:none;
+background:#4b5563;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #9ca3af;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+.market-grid{grid-template-columns:1fr;}
+.search-card{width:90%;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="topbar">
+<h2>📊 Stock Market Prediction Using Sentiment Analysis</h2>
+<a href="/logout" class="logout-btn">Logout</a>
+</div>
+
+<h1 class="page-title">Market Dashboard</h1>
+
+<!-- SEARCH -->
+<div class="search-card">
+
+<form action="/analyze" method="post" autocomplete="off">
+
+<input type="text" id="stockSearch" name="ticker"
+placeholder="Search Stock (Example: RELIANCE or AAPL)" required>
+
+<button type="submit">Analyze</button>
+
+</form>
+
+<div id="suggestions"></div>
+
+</div>
+
+<!-- NSE -->
+<h2 style="text-align:center;margin-top:40px;">NSE Market</h2>
+
+<div class="market-grid">
+
+<div class="card">
+<h3>🔥 Trending</h3>
+
+{% for stock in nse_trending %}
+<form action="/analyze" method="post" style="display:inline;">
+<input type="hidden" name="ticker" value="{{stock}}">
+<button class="stock-btn">{{stock}}</button>
+</form>
+{% endfor %}
+
+</div>
+
+<div class="card">
+<h3>📈 Gainers</h3>
+<table>
+{% for name,change in nse_gainers %}
+<tr>
+<td>{{name}}</td>
+<td style="color:green">{{change}}%</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<div class="card">
+<h3>📉 Losers</h3>
+<table>
+{% for name,change in nse_losers %}
+<tr>
+<td>{{name}}</td>
+<td style="color:red">{{change}}%</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+</div>
+
+<!-- US -->
+<h2 style="text-align:center;margin-top:50px;">US Market</h2>
+
+<div class="market-grid">
+
+<div class="card">
+<h3>🔥 Trending</h3>
+
+{% for stock in us_trending %}
+<form action="/analyze" method="post" style="display:inline;">
+<input type="hidden" name="ticker" value="{{stock}}">
+<button class="stock-btn">{{stock}}</button>
+</form>
+{% endfor %}
+
+</div>
+
+<div class="card">
+<h3>📈 Gainers</h3>
+<table>
+{% for name,change in us_gainers %}
+<tr>
+<td>{{name}}</td>
+<td style="color:green">{{change}}%</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<div class="card">
+<h3>📉 Losers</h3>
+<table>
+{% for name,change in us_losers %}
+<tr>
+<td>{{name}}</td>
+<td style="color:red">{{change}}%</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+</div>
+
+<!-- STOCK DATA -->
+<script id="stocks-data" type="application/json">
+{{ stocks | tojson }}
+</script>
+
+<script>
+
+const stocks = JSON.parse(document.getElementById("stocks-data").textContent);
+const input = document.getElementById("stockSearch");
+const suggestions = document.getElementById("suggestions");
+
+input.addEventListener("input", function(){
+
+let value = this.value.toLowerCase().trim();
+suggestions.innerHTML = "";
+
+if(value.length < 1) return;
+
+let filtered = stocks.filter(stock =>
+stock.symbol.toLowerCase().startsWith(value)
+);
+
+filtered.slice(0,10).forEach(stock => {
+
+let div = document.createElement("div");
+div.classList.add("suggestion-item");
+
+div.innerHTML = "<b>"+stock.symbol+"</b> — "+stock.name;
+
+div.onclick = function(){
+input.value = stock.symbol;
+suggestions.innerHTML="";
+};
+
+suggestions.appendChild(div);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

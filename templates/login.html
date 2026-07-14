@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stock AI Login</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+/* DARK GRAY BACKGROUND */
+
+background:#2f2f2f;
+}
+
+/* container */
+
+.container{
+perspective:1000px;
+}
+
+/* card */
+
+.card{
+
+width:350px;
+padding:30px;
+
+background:white;
+
+border-radius:20px;
+
+box-shadow:0 12px 35px rgba(0,0,0,0.35);
+
+transition:0.3s;
+
+}
+
+.card:hover{
+transform:translateY(-4px);
+}
+
+/* heading */
+
+h2{
+text-align:center;
+color:#1f2937;
+margin-bottom:10px;
+}
+
+/* paragraph */
+
+p{
+text-align:center;
+color:#6b7280;
+margin-bottom:15px;
+}
+
+/* labels */
+
+label{
+display:block;
+margin-top:12px;
+color:#374151;
+font-weight:500;
+}
+
+/* inputs */
+
+input{
+
+width:100%;
+padding:12px;
+margin-top:6px;
+
+border:none;
+border-radius:10px;
+
+background:#f3f4f6;
+
+outline:none;
+
+}
+
+/* button */
+
+button{
+
+width:100%;
+margin-top:20px;
+padding:12px;
+
+border:none;
+border-radius:10px;
+
+background:linear-gradient(135deg,#2563eb,#06b6d4);
+
+color:white;
+font-size:16px;
+font-weight:600;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+button:hover{
+transform:translateY(-2px);
+}
+
+/* link */
+
+a{
+color:#2563eb;
+text-decoration:none;
+font-weight:500;
+}
+
+.error{
+color:red;
+text-align:center;
+margin-bottom:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h2>📊 Stock Market Login</h2>
+
+<p> Stock sentiment analysis platform</p>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form action="/login" method="post">
+
+<label>Email Address</label>
+
+<input
+type="email"
+name="email"
+placeholder="Enter your email"
+required
+>
+
+<label>Password</label>
+
+<input
+type="password"
+name="password"
+placeholder="Enter password"
+required
+>
+
+<button type="submit">Login</button>
+
+</form>
+
+<p style="margin-top:20px;">
+Don't have an account?
+<a href="/signup">Create Account</a>
+</p>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

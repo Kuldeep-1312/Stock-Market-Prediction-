@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ticker}} Stock Analysis</title>
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+background:#9ca3af;
+min-height:100vh;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:#374151;
+color:white;
+}
+
+.logout-btn,.back-btn{
+background:#e5e7eb;
+color:#111;
+padding:6px 12px;
+border-radius:8px;
+text-decoration:none;
+margin-right:10px;
+}
+
+.dashboard-grid{
+width:90%;
+margin:40px auto;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.card{
+background:#e5e7eb;
+padding:20px;
+border-radius:14px;
+box-shadow:0 6px 18px rgba(0,0,0,0.2);
+}
+
+.signal-box{
+padding:20px;
+border-radius:10px;
+color:white;
+text-align:center;
+font-size:32px;
+font-weight:bold;
+}
+
+.buy{background:#16a34a;}
+.sell{background:#dc2626;}
+.hold{background:#ca8a04;}
+
+.news-card{
+width:90%;
+margin:40px auto;
+background:#e5e7eb;
+padding:20px;
+border-radius:12px;
+box-shadow:0 6px 18px rgba(0,0,0,0.2);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid #9ca3af;
+}
+
+th{
+background:#d1d5db;
+}
+
+.sent-positive{color:#16a34a;font-weight:bold;}
+.sent-negative{color:#dc2626;font-weight:bold;}
+.sent-neutral{color:#ca8a04;font-weight:bold;}
+
+.fake-news{color:#dc2626;font-weight:bold;}
+.real-news{color:#16a34a;font-weight:bold;}
+
+#gauge{
+height:350px;
+width:100%;
+}
+
+.trade-box{
+margin-top:20px;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.trade-box input{
+padding:8px;
+border-radius:6px;
+border:1px solid #9ca3af;
+background:#f3f4f6;
+}
+
+.trade-box button{
+padding:10px;
+border:none;
+border-radius:6px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.buy-btn{background:#16a34a;}
+.sell-btn{background:#dc2626;}
+
+.source-select{
+padding:10px;
+border-radius:8px;
+border:1px solid #9ca3af;
+background:#f3f4f6;
+cursor:pointer;
+}
+
+@media(max-width:900px){
+.dashboard-grid{grid-template-columns:1fr;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="topbar">
+<h2>📊 {{ticker}} Stock Analysis</h2>
+<div>
+<a href="/dashboard" class="back-btn">Dashboard</a>
+<a href="/logout" class="logout-btn">Logout</a>
+</div>
+</div>
+
+{% if error %}
+<div style="width:90%;margin:20px auto;padding:12px;background:#fecaca;color:#7f1d1d;border-radius:8px;text-align:center;font-weight:bold;">
+{{ error }}
+</div>
+{% endif %}
+
+<div style="width:90%;margin:20px auto;text-align:right;">
+<form method="GET" action="/stock/{{ticker}}">
+<select name="source" class="source-select" onchange="this.form.submit()">
+<option value="news" {% if source == 'news' %}selected{% endif %}>📰 News Sentiment</option>
+<option value="social" {% if source == 'social' %}selected{% endif %}>💬 Social Media Sentiment</option>
+</select>
+</form>
+</div>
+
+<div class="dashboard-grid">
+
+<div class="card">
+<h3>🧠 Sentiment Score</h3>
+<div id="gauge"></div>
+
+<p style="font-size:14px;color:#333;">
+{% if source == "social" %}
+Based on social media discussions
+{% else %}
+Based on financial news
+{% endif %}
+</p>
+</div>
+
+<div class="card">
+
+<h3>📈 Trading Signal</h3>
+
+<div style="text-align:center;margin-top:20px;">
+
+<div class="signal-box {{ signal_color }}">
+{{ signal }}
+</div>
+
+<!-- ✅ FIXED HERE -->
+<h2 style="color:#1f2937;margin-top:10px;">
+Current Price: ₹ {{ price }}
+</h2>
+
+<p>
+{% if change > 0 %}
+<span style="color:#16a34a;">▲ +{{change}}%</span>
+{% elif change < 0 %}
+<span style="color:#dc2626;">▼ {{change}}%</span>
+{% else %}
+0%
+{% endif %}
+</p>
+
+{% if holdings is defined %}
+<p style="margin-top:5px;color:#111;">
+📦 Holdings: {{ holdings }} shares
+</p>
+{% endif %}
+
+</div>
+
+<form action="/trade" method="POST" class="trade-box">
+
+<input type="hidden" name="ticker" value="{{ticker}}">
+<input type="hidden" name="price" value="{{price}}">
+
+<input type="number" name="quantity" placeholder="Enter quantity" min="1" required>
+
+<button name="action" value="BUY" class="buy-btn">Buy</button>
+<button name="action" value="SELL" class="sell-btn">Sell</button>
+
+</form>
+
+</div>
+
+<div class="card">
+<h3>📊 Chart</h3>
+{{ chart | safe }}
+</div>
+
+</div>
+
+<div class="news-card">
+
+<h3>
+{% if source == "social" %}
+💬 Social Media Sentiment
+{% else %}
+📰 News Sentiment Analysis
+{% endif %}
+</h3>
+
+{% if sentiment_data and sentiment_data|length > 0 %}
+
+<table>
+<tr>
+<th>Content</th>
+<th>Score</th>
+<th>Sentiment</th>
+<th>Type</th>
+</tr>
+
+{% for h, s, sen, fake in sentiment_data %}
+<tr>
+
+<td>{{ h }}</td>
+<td>{{ s }}</td>
+
+<td class="{% if sen|lower == 'positive' %}sent-positive{% elif sen|lower == 'negative' %}sent-negative{% else %}sent-neutral{% endif %}">
+{{ sen }}
+</td>
+
+<td class="{% if fake == 'Fake' %}fake-news{% else %}real-news{% endif %}">
+{{ fake }}
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+{% else %}
+<p style="margin-top:10px;color:#333;">No sentiment data available.</p>
+{% endif %}
+
+</div>
+
+<script>
+
+var sentimentScore = parseFloat("{{ sentiment_score | default(0) }}") || 0;
+
+var data = [{
+type:"indicator",
+mode:"gauge+number",
+value:sentimentScore,
+gauge:{
+axis:{range:[-1,1]},
+bar:{color:"#374151"},
+steps:[
+{range:[-1,-0.2],color:"#dc2626"},
+{range:[-0.2,0.2],color:"#ca8a04"},
+{range:[0.2,1],color:"#16a34a"}
+]
+}
+}];
+
+Plotly.newPlot("gauge",data,{height:350});
+
+</script>
+
+</body>
+</html>
